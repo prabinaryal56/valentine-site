@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Valentine?</title>
+  <style>
+    body{
+      margin:0;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:#5a0d18; /* maroon */
+      font-family: Arial, sans-serif;
+      color:#fff;
+    }
+    .card{
+      width:min(650px, 92vw);
+      background: rgba(255,255,255,0.10);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 18px;
+      padding: 28px;
+      text-align:center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+    }
+    h1{ margin:0 0 10px 0; font-size:34px; }
+    .emoji{ font-size:52px; margin-bottom: 8px; }
+    .message{ font-size:20px; margin: 8px 0 16px; }
+    .buttons{ display:flex; gap:14px; justify-content:center; flex-wrap:wrap; }
+    button{
+      border:none;
+      padding: 12px 20px;
+      border-radius: 12px;
+      font-size:18px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    .yes{ background:#ff5c93; color:#2b0010; }
+    .no{ background:#f3f3f3; color:#2b0010; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div id="emoji" class="emoji">💘</div>
+    <h1 id="title">Would you like to be my Valentine?</h1>
+    <div id="message" class="message">Choose honestly… 😊</div>
+
+    <div class="buttons">
+      <button class="yes" id="yesBtn">YES ✅</button>
+      <button class="no" id="noBtn">No 😢</button>
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById("yesBtn");
+    const noBtn = document.getElementById("noBtn");
+    const titleEl = document.getElementById("title");
+    const msgEl = document.getElementById("message");
+    const emojiEl = document.getElementById("emoji");
+
+    let noCount = 0;
+
+    // RULE: whenever YES is selected, always go to happy page
+    function goYes() {
+      window.location.href = "/yes";
+    }
+
+    function setState(title, msg, emoji) {
+      titleEl.textContent = title;
+      msgEl.textContent = msg;
+      emojiEl.textContent = emoji;
+    }
+
+    function handleNo() {
+      noCount++;
+
+      if (noCount === 1) {
+        setState("Are you sure?", "Think carefully… 🥺", "😟");
+      } else if (noCount === 2) {
+        setState("Think once again…", "Please don’t say no 😭", "😢");
+      } else if (noCount === 3) {
+        setState("You are making me cry…", "Please say YES 💔", "😭");
+      } else {
+        setState("No more option 😤", "Only YES is allowed now 💖", "🥺");
+
+        // fun: make NO move a bit
+        noBtn.style.position = "relative";
+        noBtn.style.left = (Math.random() > 0.5 ? "-90px" : "90px");
+      }
+    }
+
+    yesBtn.addEventListener("click", goYes);
+    noBtn.addEventListener("click", handleNo);
+
+    // Extra: if user presses Enter, treat it like YES
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") goYes();
+    });
+  </script>
+</body>
+</html>
